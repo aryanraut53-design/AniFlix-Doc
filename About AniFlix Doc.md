@@ -2,6 +2,7 @@
 ### Student Independent Computer Science & Cloud Engineering Project
 
 > **Live Platform:** [https://aniflixstream.xyz](https://aniflixstream.xyz)  
+> **Live Screen Broadcast Studio:** [https://aniflixstream.xyz/broadcast.php](https://aniflixstream.xyz/broadcast.php)  
 > **Live System Status Monitor:** [https://status.aniflixstream.xyz](https://status.aniflixstream.xyz)  
 > **Network Speedtest Tool:** [https://speed.aniflixstream.xyz](https://speed.aniflixstream.xyz)  
 > **Telegram Bot & Community:** `Naruto AniFlix` (`@aniflix_updater_bot`) | `@aniflixstream`  
@@ -21,7 +22,7 @@ Instead of relying on expensive paid cloud subscriptions or pre-built templates,
 | **Cloud Infrastructure** | 2 Distributed Linux Servers (Oracle Cloud) behind Cloudflare Global CDN |
 | **Live Microservices** | 11 Active Subdomains (Streaming, Real-Time WebSockets, DNS, Bot, Analytics, Status, Speedtest, Failover) |
 | **Resource Efficiency** | 10+ concurrent services running on **~425 MB RAM** on the operations server |
-| **Real-Time Features** | Synchronized Watch Parties, Live Viewer Counter, and YouTube-Style Real-Time Comments |
+| **Real-Time Features** | Server-to-Thin-Client Live Screen Broadcast (Hybrid WebRTC + Server Relay), Watch2Gether, Live Viewers & YouTube-Style Real-Time Comments |
 | **Bot & Gamification** | 52,000+ non-repeating quiz questions, 7,790+ searchable quotes, and 97+ role-locked admin commands |
 | **Reliability & Automation** | 24/7 health monitoring, nightly off-server backups, auto-failover mirror, and instant multi-channel alerts |
 
@@ -73,10 +74,14 @@ flowchart TD
 - **Modern Viewer Experience:** Includes Cinema Ambient Lighting (real-time canvas color glow), Theater/Lights-Off Mode, Auto-Next Episode, Exact-Second Watch Resume, Watch Progress tracking, Keyboard Shortcuts, and multi-server fallback switching.
 
 ### B. Real-Time Social & Community Features (Episodes & Movies)
+- **Server-to-Thin-Client Live Screen Broadcast (`/broadcast.php`):**
+  - **Host (Server System):** Captures live desktop/window/tab video & system audio via HTML5 `getDisplayMedia()` with selectable resolution/FPS (`720p`/`1080p`, `30`/`60 FPS`) and generates an instant room code (`LIVE-XXXX`) + shareable viewer link.
+  - **Hybrid WebRTC + Automatic Server-Relay Engine:** Uses Server #2 (`wss://party.aniflixstream.xyz`) for WebRTC SDP/ICE signaling for low-latency P2P streaming, and **automatically switches to Server #2 WebSocket Frame Relay** within 3.5 seconds if a mobile carrier's CGNAT or strict firewall blocks P2P — guaranteeing 100% playback on any zero-install browser thin client.
+  - **Live Thin-Client Management:** Real-time connected thin-client roster (name & device), live viewer counter, fullscreen toggle, and real-time broadcast chat.
 - **Watch2Gether (Synchronized Watch Party):** Users can create a private room, share a single invite link (`?room=CODE`), and watch together with real-time Play, Pause, and Seek synchronization plus live room chat.
 - **YouTube-Style Real-Time Comments Section:**
   - **Instant Delivery:** Uses WebSocket push notifications so new comments, replies, and likes appear live without refreshing the page.
-  - **User-Friendly Identity:** Auto-generates fun usernames with deterministic colorful avatars (editable or randomizable anytime — no forced registration).
+  - **1-Time Locked & Globally Unique Identity:** Users claim a unique `@username` once (enforced server-side via atomic file-locked registry) so handles cannot be changed or impersonated by another user.
   - **Rich Media Support:** Quick emoji picker, XSS-safe clickable URLs, **clickable video timestamps** (e.g., clicking `04:20` seeks the video directly to that second), collapsible threaded replies, Likes/Dislikes, Top/Newest sorting, Spoiler blur, and anti-spam rate limiting.
 - **Live Viewer Pulse Counter:** Displays a real-time indicator showing how many viewers are currently watching the same episode or movie.
 - **Zero-Login 6-Digit Cloud Sync:** Users can back up their Watchlist and Watch History to the cloud using a generated 6-digit PIN and restore it on any other device without creating an account or sharing an email address.
@@ -133,7 +138,7 @@ A full-featured Telegram Bot (`@aniflix_updater_bot`) was built in PHP to drive 
 |---|---|
 | **Cloud & Linux Systems** | Ubuntu Linux administration, Nginx reverse proxying, Systemd services, Swap & RAM tuning, SSH key security, `iptables` & VCN firewalls |
 | **Backend & API Design** | PHP 8.5-FPM, Node.js, RESTful JSON APIs, zero-database file-locked (`flock`) persistence, HMAC cryptographic token signing, server-side GD image generation |
-| **Real-Time Systems** | WebSockets (`ws`), bi-directional state synchronization (Watch2Gether), real-time pub/sub comment broadcasting, heartbeat connection cleanup |
+| **Real-Time Systems** | WebRTC (`RTCPeerConnection`, STUN, SDP/ICE), Server-to-Thin-Client Live Screen Broadcast, Automatic CGNAT Server-Relay Fallback, WebSockets (`ws`), Watch2Gether sync, real-time pub/sub comments |
 | **Frontend Engineering** | Responsive UI (Tailwind CSS), Progressive Web App (PWA), Adaptive HLS video streaming (`hls.js` & `Plyr`), Canvas ambient rendering, `localStorage` state management |
 | **Networking & Security** | DNS-over-TLS (DoT), DNS-over-HTTPS (DoH), SSL/TLS certificate lifecycle (Let's Encrypt & Origin Certs), Cloudflare WAF, Rate Limiting, XSS & Overflow prevention |
 | **DevOps & Automation** | Multi-node deployment, cron job orchestration, Uptime Kuma monitoring, GoatCounter analytics, automated off-server backups, multi-channel alerting |
