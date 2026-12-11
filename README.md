@@ -112,8 +112,8 @@ flowchart TD
 
 <div align="center">
 
-> *"I have no special talent. I am only passionately curious."*  
-> — **Albert Einstein**
+> *"The best brains of the nation may be found on the last benches of the classroom."*  
+> — **Dr. A. P. J. Abdul Kalam**
 
 <br />
 
