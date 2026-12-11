@@ -145,5 +145,8 @@ A full-featured Telegram Bot (`@aniflix_updater_bot`) was built in PHP to drive 
 
 ---
 
+> *"The best brains of the nation may be found on the last benches of the classroom."*  
+> — **Dr. A. P. J. Abdul Kalam**
+
 *Prepared as an independent technical showcase of the **AniFlix** platform — demonstrating practical full-stack engineering, distributed cloud architecture, and real-world problem solving.*
 
