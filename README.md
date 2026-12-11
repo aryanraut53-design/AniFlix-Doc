@@ -57,8 +57,9 @@ flowchart TD
 ## ⚡ Core Highlights
 
 - **🎬 Adaptive Multi-Audio Streaming:** 360p–1080p HD with 7 selectable audio tracks (Hindi, Tamil, Telugu, Malayalam, Bangla, English, Japanese), AniSkip Intro/Outro skip, Cinema Ambient Glow, and Exact-Second Resume.
+- **📡 Server-to-Thin-Client Live Screen Broadcast (`/broadcast.php`):** Hybrid **WebRTC P2P + Automatic Server #2 WebSocket Relay** (CGNAT/firewall-proof) for zero-install browser thin clients with live chat & viewer roster.
 - **🍿 Watch2Gether & 🔴 Live Viewer Pulse:** Real-time Play/Pause/Seek sync rooms + live viewer counter on both episodes and movies.
-- **💬 YouTube-Style Real-Time Comments:** Instant WebSocket updates, auto-generated anime usernames, quick emoji bar, clickable links & video timestamps, threaded replies, likes/dislikes, and spoiler blur.
+- **💬 YouTube-Style Real-Time Comments:** Instant WebSocket updates, 1-time locked globally unique anime usernames, quick emoji bar, clickable links & video timestamps, threaded replies, likes/dislikes, and spoiler blur.
 - **☁️ Zero-Login 6-Digit Cloud Sync:** Save and restore Watchlist + Watch History across devices using a 6-digit PIN.
 - **🛡️ Self-Hosted Private DNS (`dns.aniflixstream.xyz`):** Encrypted DoT (Port 853) & DoH ad-blocking DNS with an integrated user setup guide.
 - **🦊 `Naruto AniFlix` Telegram Bot:** 52,000+ non-repeating anime quizzes, 7,790+ searchable quotes, Shinobi Rank cards, 24/7 `@aniflixstream` auto-poster, 97+ locked admin commands, and Triple-Channel alerts (Telegram + Push + WhatsApp).
@@ -69,6 +70,7 @@ flowchart TD
 ## 🌐 Live Links
 
 - **Main Platform:** [https://aniflixstream.xyz](https://aniflixstream.xyz)
+- **Live Screen Broadcast:** [https://aniflixstream.xyz/broadcast.php](https://aniflixstream.xyz/broadcast.php)
 - **Live Status:** [https://status.aniflixstream.xyz](https://status.aniflixstream.xyz)
 - **Speedtest:** [https://speed.aniflixstream.xyz](https://speed.aniflixstream.xyz)
 - **Telegram Channel:** [https://t.me/aniflixstream](https://t.me/aniflixstream)
@@ -76,6 +78,12 @@ flowchart TD
 ---
 
 <div align="center">
-  Built from scratch by <b>Aryan Raut</b> — Distributed Cloud, Real-Time WebSockets, Security & Full-Stack Engineering.
+
+> *"I have no special talent. I am only passionately curious."*  
+> — **Albert Einstein**
+
+<br />
+
+Built from scratch by <b>Aryan Raut</b> — Distributed Cloud, Real-Time WebSockets, Security & Full-Stack Engineering.
 </div>
 
