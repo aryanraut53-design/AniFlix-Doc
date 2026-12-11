@@ -1,13 +1,15 @@
 <div align="center">
 
-<!-- Animated Wave Hero Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b0d14,50:1e293b,100:facc15&height=210&section=header&text=ANIFLIX&fontSize=74&fontColor=facc15&animation=fadeIn&fontAlignY=38&desc=Official%20Documentation%20%26%20Cloud%20Architecture%20Hub&descAlignY=62&descColor=f8fafc&descSize=18" width="100%" alt="AniFlix Animated Banner" />
+<!-- Official AniFlix Animated SVG Banner -->
+<a href="https://aniflixstream.xyz">
+  <img src="https://aniflixstream.xyz/assets/img/banner.svg" width="100%" alt="AniFlix Animated Banner" />
+</a>
 
 <br />
 
 <!-- Live AniFlix Brand Logo -->
 <a href="https://aniflixstream.xyz">
-  <img src="https://aniflixstream.xyz/assets/img/logo.png" width="96" alt="AniFlix Logo" />
+  <img src="https://aniflixstream.xyz/assets/img/logo.png?v=2" width="104" alt="AniFlix Logo" />
 </a>
 
 <br />
@@ -116,8 +118,5 @@ flowchart TD
 <br />
 
 Engineered & Deployed from Scratch by **Aryan Raut** ⚡
-
-<!-- Animated Footer Wave -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:facc15,50:1e293b,100:0b0d14&height=110&section=footer" width="100%" alt="AniFlix Footer Wave" />
 
 </div>
